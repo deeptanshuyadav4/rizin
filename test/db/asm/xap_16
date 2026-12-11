@@ -6,3 +6,8 @@ d "enterl #0x0080" 0b80
 d "leave #0x0005" 0f05
 d "leavel #0x0006" 0ffa
 d "unsigned" 0900
+d "bgt 0x0014" 2014
+d "bge 0x0014" 2414
+d "ble 0x0014" 2814
+d "bcz 0x0014" 2c14
+d "bgt 0xfffe" 20fe

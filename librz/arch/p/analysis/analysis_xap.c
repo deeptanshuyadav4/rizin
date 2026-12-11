@@ -100,7 +100,16 @@ static int xap_op(RzAnalysis *analysis, RzAnalysisOp *op, ut64 addr, const ut8 *
 			op->type = RZ_ANALYSIS_OP_TYPE_POP;
 			break;
 		case 2:
-			op->type = RZ_ANALYSIS_OP_TYPE_PUSH;
+			if (in->in_mode == DATA_MODE_IMMEDIATE) {
+				op->type = RZ_ANALYSIS_OP_TYPE_CJMP;
+				op->jump = label_off(&d);
+				if (op->jump & 1) {
+					op->jump += 3;
+				}
+				op->fail = addr + 2;
+			} else {
+				op->type = RZ_ANALYSIS_OP_TYPE_PUSH;
+			}
 			break;
 		case 3:
 		case 4:
