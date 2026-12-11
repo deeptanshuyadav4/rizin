@@ -1,0 +1,5 @@
+d "bgt 0x0014" 2014
+d "bge 0x0014" 2414
+d "ble 0x0014" 2814
+d "bcz 0x0014" 2c14
+d "bgt 0xfffe" 20fe
