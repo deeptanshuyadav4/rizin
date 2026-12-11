@@ -141,9 +141,14 @@ static int decode_known(xap_state_t *s, xap_directive_t *d) {
 		break;
 	case 2:
 		if (in->in_mode == DATA_MODE_IMMEDIATE) {
-			op = "print";
-			imm = 1;
-			reg = 1;
+			branch = 1;
+			rel = 1;
+			switch (in->in_reg) {
+			case 0: op = "bgt"; break;
+			case 1: op = "bge"; break;
+			case 2: op = "ble"; break;
+			case 3: op = "bcz"; break;
+			}
 		} else {
 			op = "st";
 			reg = 1;
