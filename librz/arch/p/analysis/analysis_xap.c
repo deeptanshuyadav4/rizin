@@ -107,6 +107,7 @@ static int xap_op(RzAnalysis *analysis, RzAnalysisOp *op, ut64 addr, const ut8 *
 					op->jump += 3;
 				}
 				op->fail = addr + 2;
+				op->eob = true;
 			} else {
 				op->type = RZ_ANALYSIS_OP_TYPE_PUSH;
 			}
